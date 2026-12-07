@@ -109,17 +109,17 @@ st.markdown("""
 
 with st.container(key="main_navigation"):
     nav = st.columns(5)
-    
-for col, page in zip(nav, ["Home", "NFL", "NCAAB", "Media", "About"]):
-    with col:
-        st.button(
-            page,
-            use_container_width=True,
-            type="primary" if st.session_state.page == page else "secondary",
-            on_click=navigate,
-            args=(page,),
-            key=f"nav_{page}"
-        )
+
+    for col, page in zip(nav, ["Home", "NFL", "NCAAB", "Media", "About"]):
+        with col:
+            st.button(
+                page,
+                use_container_width=True,
+                type="primary" if st.session_state.page == page else "secondary",
+                on_click=navigate,
+                args=(page,),
+                key=f"nav_{page}"
+            )
 
 st.divider()
 
