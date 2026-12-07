@@ -9,7 +9,7 @@ logo = BASE / "White Stadium Analytics Logo.png"
 # PAGE CONFIGURATION
 st.set_page_config(
     page_title="Analytics by Bryce",
-    page_icon=Image.open(BASE / "Navy Stadium Logo with Green Bars.png"),
+    page_icon=Image.open(BASE / "stadiumlogo.png"),
     layout="wide"
 )
 
