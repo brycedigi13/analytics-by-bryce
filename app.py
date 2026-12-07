@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 BASE = Path(__file__).resolve().parent
-logo = BASE / "logo_white.webp"
+logo = BASE / "whitebackgroundlogoABB.jpg"
 
 # PAGE CONFIGURATION
 st.set_page_config(
