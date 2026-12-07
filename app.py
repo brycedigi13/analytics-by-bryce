@@ -105,9 +105,9 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 with st.container(key="main_navigation"):
-    nav = st.columns(4)
+    nav = st.columns(5)
     
-for col, page in zip(nav, ["Home", "NFL", "NCAAB", "About"]):
+for col, page in zip(nav, ["Home", "NFL", "NCAAB", "Media", "About"]):
     with col:
         st.button(
             page,
@@ -312,6 +312,56 @@ elif st.session_state.page == "NCAAB":
     """)
 
     st.info("Coming Soon")
+
+# MEDIA PAGE
+elif st.session_state.page == "Media":
+
+    st.header("Media & Content")
+
+    st.write("""
+    Stay connected with Analytics by Bryce across
+    social media for original sports analysis,
+    player rankings, and advanced statistics.
+    """)
+
+    st.subheader("Follow Me")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        with st.container(border=True):
+            st.subheader("📸 Instagram")
+            st.write("@analyticsbybryce")
+            st.link_button(
+                "Follow on Instagram",
+                "https://www.instagram.com/analyticsbybryce/",
+                use_container_width=True
+            )
+
+    with col2:
+        with st.container(border=True):
+            st.subheader("𝕏 X")
+            st.write("@analyticbybryce")
+            st.link_button(
+                "Follow on X",
+                "https://x.com/analyticbybryce",
+                use_container_width=True
+            )
+
+    with col3:
+        with st.container(border=True):
+            st.subheader("🎵 TikTok")
+            st.write("@analyticsbybryce")
+            st.link_button(
+                "Follow on TikTok",
+                "https://www.tiktok.com/@analyticsbybryce",
+                use_container_width=True
+            )
+
+    st.divider()
+
+    st.header("Featured Videos")
+    st.info("Featured video content coming soon.")
 
 # ABOUT PAGE
 elif st.session_state.page == "About":
