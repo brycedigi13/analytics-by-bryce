@@ -76,8 +76,37 @@ def navigate(page, metric=None):
     if metric:
         st.session_state.metric = metric
 
-nav = st.columns(4)
+st.markdown("""
+<style>
+.st-key-main_navigation {
+    background-color: #060F1D;
+    padding: 8px 20px;
+    border-bottom: 1px solid #334155;
+}
 
+.st-key-main_navigation button {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    color: white !important;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.st-key-main_navigation button:hover {
+    color: #39FF14 !important;
+}
+
+.st-key-main_navigation button[kind="primary"] {
+    color: #39FF14 !important;
+    border-bottom: 3px solid #39FF14 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+with st.container(key="main_navigation"):
+    nav = st.columns(4)
+    
 for col, page in zip(nav, ["Home", "NFL", "NCAAB", "About"]):
     with col:
         st.button(
