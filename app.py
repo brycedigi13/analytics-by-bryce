@@ -340,7 +340,7 @@ elif st.session_state.page == "Media":
 
     with col2:
         with st.container(border=True):
-            st.subheader("𝕏 X")
+            st.subheader("𝕏 Twitter/X")
             st.write("@analyticbybryce")
             st.link_button(
                 "Follow on X",
