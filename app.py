@@ -96,7 +96,7 @@ st.markdown("""
 }
 
 [data-testid="stMainBlockContainer"] {
-    padding-top: 65px !important;
+    padding-top: 50px !important;
 }
 
 .st-key-main_navigation button {
