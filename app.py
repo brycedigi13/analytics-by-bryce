@@ -4,7 +4,7 @@ from pathlib import Path
 
 st.set_page_config(
     page_title="Analytics by Bryce",
-    page_icon="🏈",
+    page_icon="📊",
     layout="wide"
 )
 
