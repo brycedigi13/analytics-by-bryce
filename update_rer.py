@@ -47,7 +47,7 @@ for (r,c), cell in table.get_celld().items():
 fig.text(.05,.95,'ANALYTICS BY BRYCE',color=green,fontsize=15,weight='bold')
 fig.text(.05,.90,'Receiver Efficiency Rating',color='white',fontsize=28,weight='bold')
 fig.text(.05,.865,f'{SEASON} NFL SEASON | THROUGH WEEK {week} | TOP {len(visual_df)}',color='#94A3B8',fontsize=12)
-fig.text(.05,.09,f'Six weighted statistical categories. Minimum {min_targets} targets.'',color='white')
+fig.text(.05,.09,f'Six weighted statistical categories. Minimum {min_targets} targets.',color='white')
 fig.text(.05,.045,'SOURCE: NFLVERSE',color='#94A3B8')
 fig.text(.95,.045,'BEYOND THE BOX SCORE',color=green,ha='right',weight='bold')
 plt.subplots_adjust(left=.05,right=.95,top=.83,bottom=.13)
