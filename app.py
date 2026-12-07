@@ -64,20 +64,6 @@ h1, h2, h3 {
 </style>
 """, unsafe_allow_html=True)
 
-# WEBSITE HEADER
-logo_col, title_col = st.columns([1, 5])
-
-with logo_col:
-    if logo.exists():
-        st.image(str(logo), width=180)
-
-with title_col:
-    st.title("ANALYTICS BY BRYCE")
-    st.subheader("Beyond the Box Score")
-    st.write("Original metrics. Advanced analytics. A deeper look at the game.")
-
-st.divider()
-
 # NAVIGATION
 if "page" not in st.session_state:
     st.session_state.page = "Home"
@@ -102,6 +88,20 @@ for col, page in zip(nav, ["Home", "NFL", "NCAAB", "About"]):
             args=(page,),
             key=f"nav_{page}"
         )
+
+st.divider()
+
+# WEBSITE HEADER
+logo_col, title_col = st.columns([1, 5])
+
+with logo_col:
+    if logo.exists():
+        st.image(str(logo), width=180)
+
+with title_col:
+    st.title("ANALYTICS BY BRYCE")
+    st.subheader("Beyond the Box Score")
+    st.write("Original metrics. Advanced analytics. A deeper look at the game.")
 
 st.divider()
 
