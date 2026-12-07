@@ -1,61 +1,328 @@
-import streamlit as st
-import pandas as pd
-from pathlib import Path
 
+import streamlit as st
+from pathlib import Path
+from PIL import Image
+
+BASE = Path(__file__).resolve().parent
+logo = BASE / "logo_white.webp"
+
+# PAGE CONFIGURATION
 st.set_page_config(
     page_title="Analytics by Bryce",
-    page_icon="📊",
+    page_icon=Image.open(logo) if logo.exists() else "📊",
     layout="wide"
 )
 
+# WEBSITE STYLING
 st.markdown("""
 <style>
 .stApp {
     background-color: #091629;
     color: white;
 }
+
 h1, h2, h3 {
     color: #39FF14 !important;
+}
+
+.stMarkdown p {
+    color: #E2E8F0;
+}
+
+[data-testid="stHeader"] {
+    background-color: #091629;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #152740;
+    border-radius: 12px;
+}
+
+.stButton button, .stDownloadButton button {
+    background-color: #152740;
+    color: white;
+    border: 1px solid #39FF14;
+    border-radius: 8px;
+}
+
+.stButton button:hover, .stDownloadButton button:hover {
+    background-color: #39FF14;
+    color: #091629;
+}
+
+[data-baseweb="tab-list"] {
+    gap: 20px;
+}
+
+[data-baseweb="tab"] {
+    color: white;
+}
+
+[data-baseweb="tab-highlight"] {
+    background-color: #39FF14;
 }
 </style>
 """, unsafe_allow_html=True)
 
-st.title("ANALYTICS BY BRYCE")
-st.subheader("Beyond the Box Score")
-st.write("Original metrics. Advanced analytics. A deeper look at the game.")
+# WEBSITE HEADER
+logo_col, title_col = st.columns([1, 5])
+
+with logo_col:
+    if logo.exists():
+        st.image(str(logo), width=180)
+
+with title_col:
+    st.title("ANALYTICS BY BRYCE")
+    st.subheader("Beyond the Box Score")
+    st.write("Original metrics. Advanced analytics. A deeper look at the game.")
 
 st.divider()
 
-st.header("NFL | Receiver Efficiency Rating (RER)")
+# NAVIGATION
+if "page" not in st.session_state:
+    st.session_state.page = "Home"
 
-st.write("""
-Receiver Efficiency Rating (RER) evaluates wide receiver
-performance across six weighted statistical categories.
-""")
+if "metric" not in st.session_state:
+    st.session_state.metric = "RER"
 
-if Path("RER_Top15.png").exists():
-    st.image("RER_Top15.png", width=800)
+def navigate(page, metric=None):
+    st.session_state.page = page
+    if metric:
+        st.session_state.metric = metric
 
-    st.download_button(
-        "Download Leaderboard",
-        data=Path("RER_Top15.png").read_bytes(),
-        file_name="RER_Top15.png",
-        mime="image/png"
-    )
-else:
-    st.info("Rankings will appear after the first data update.")
+nav = st.columns(4)
 
-with st.expander("RER Methodology"):
+for col, page in zip(nav, ["Home", "NFL", "NCAAB", "About"]):
+    with col:
+        st.button(
+            page,
+            use_container_width=True,
+            type="primary" if st.session_state.page == page else "secondary",
+            on_click=navigate,
+            args=(page,),
+            key=f"nav_{page}"
+        )
+
+st.divider()
+
+# LEADERBOARD FUNCTION
+def show_leaderboard(metric):
+    image = BASE / f"{metric}_Top15.png"
+
+    if image.exists():
+        st.image(str(image), width=800)
+
+        st.download_button(
+            "Download Leaderboard",
+            data=image.read_bytes(),
+            file_name=image.name,
+            mime="image/png",
+            key=f"download_{metric}"
+        )
+    else:
+        st.info("Rankings will appear after the first successful data update.")
+
+# HOME PAGE
+if st.session_state.page == "Home":
+
+    st.header("A Deeper Look at the Game")
+
     st.write("""
-    - Yards per target: 25%
-    - YAC per reception: 25%
-    - Catch rate: 15%
-    - Yards per reception: 15%
-    - First downs per target: 10%
-    - Touchdowns per reception: 10%
-
-    Minimum qualification: 4 targets per NFL week, with a minimum of 15 total targets.    Data source: NFLverse.
+    Analytics by Bryce is an independent sports analytics
+    platform dedicated to evaluating performance through
+    original statistical metrics and data-driven insights.
     """)
 
+    st.header("Explore Sports")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        with st.container(border=True):
+            st.header("🏈 NFL")
+            st.write("Advanced football analytics and player efficiency rankings.")
+            st.button(
+                "Explore NFL",
+                use_container_width=True,
+                on_click=navigate,
+                args=("NFL",)
+            )
+
+    with col2:
+        with st.container(border=True):
+            st.header("🏀 College Basketball")
+            st.write("Original college basketball metrics and team performance analysis.")
+            st.button(
+                "Explore NCAAB",
+                use_container_width=True,
+                on_click=navigate,
+                args=("NCAAB",)
+            )
+
+    st.header("Featured Metrics")
+
+    metrics = [
+        ("RER", "Receiver Efficiency Rating",
+         "Evaluating wide receiver efficiency."),
+        ("RBER", "Running Back Efficiency Rating",
+         "Evaluating running back efficiency."),
+        ("CQI", "Clutch Quarterback Index",
+         "Evaluating quarterback performance in clutch situations."),
+        ("QOD", "Quarterback Offensive Dependence",
+         "Measuring quarterback contribution to team offense.")
+    ]
+
+    for i in range(0, len(metrics), 2):
+        columns = st.columns(2)
+
+        for col, (abbr, name, description) in zip(columns, metrics[i:i+2]):
+            with col:
+                with st.container(border=True):
+                    st.header(abbr)
+                    st.subheader(name)
+                    st.write(description)
+
+                    if abbr in ["RER", "RBER"]:
+                        st.button(
+                            "View Rankings",
+                            key=f"home_{abbr}",
+                            use_container_width=True,
+                            on_click=navigate,
+                            args=("NFL", abbr)
+                        )
+                    else:
+                        st.caption("Coming Soon")
+
+# NFL PAGE
+elif st.session_state.page == "NFL":
+
+    st.header("NFL Analytics")
+    st.caption("2026 NFL Season | Rankings scheduled to update every Wednesday")
+
+    metric_columns = st.columns(4)
+
+    for col, metric in zip(metric_columns, ["RER", "RBER", "CQI", "QOD"]):
+        with col:
+            st.button(
+                metric,
+                key=f"metric_{metric}",
+                use_container_width=True,
+                type="primary" if st.session_state.metric == metric else "secondary",
+                on_click=navigate,
+                args=("NFL", metric)
+            )
+
+    st.divider()
+
+    # RER
+    if st.session_state.metric == "RER":
+
+        st.header("Receiver Efficiency Rating (RER)")
+
+        st.write("""
+        RER evaluates wide receiver performance across
+        six weighted statistical categories.
+        """)
+
+        show_leaderboard("RER")
+
+        with st.expander("RER Methodology"):
+            st.markdown("""
+            - Yards per target: 25%
+            - YAC per reception: 25%
+            - Catch rate: 15%
+            - Yards per reception: 15%
+            - First downs per target: 10%
+            - Touchdowns per reception: 10%
+
+            **Minimum qualification:** Four targets per NFL week,
+            with a minimum of 15 total targets.
+
+            **Data source:** NFLverse.
+            """)
+
+    # RBER
+    elif st.session_state.metric == "RBER":
+
+        st.header("Running Back Efficiency Rating (RBER)")
+
+        st.write("""
+        RBER evaluates running back performance across
+        five weighted statistical categories.
+        """)
+
+        show_leaderboard("RBER")
+
+        with st.expander("RBER Methodology"):
+            st.markdown("""
+            - Yards per carry: 30%
+            - Explosive run rate: 25%
+            - First downs per carry: 15%
+            - Yards per reception: 15%
+            - Touchdowns per carry: 15%
+
+            **Minimum qualification:** Six carries per NFL week,
+            with a minimum of 15 total carries.
+
+            **Data source:** NFLverse.
+            """)
+
+    # CQI
+    elif st.session_state.metric == "CQI":
+
+        st.header("Clutch Quarterback Index (CQI)")
+        st.write("Evaluating quarterback performance in high-pressure situations.")
+        st.info("Coming Soon")
+
+    # QOD
+    elif st.session_state.metric == "QOD":
+
+        st.header("Quarterback Offensive Dependence (QOD)")
+        st.write("Measuring how heavily an offense relies on its quarterback.")
+        st.info("Coming Soon")
+
+# COLLEGE BASKETBALL PAGE
+elif st.session_state.page == "NCAAB":
+
+    st.header("College Basketball Analytics")
+
+    st.write("""
+    Original statistical metrics, team rankings,
+    and advanced college basketball analysis.
+    """)
+
+    st.info("Coming Soon")
+
+# ABOUT PAGE
+elif st.session_state.page == "About":
+
+    st.header("About Analytics by Bryce")
+
+    st.write("""
+    Analytics by Bryce was created to explore sports
+    beyond traditional box score statistics through
+    original metrics, advanced analytics, and
+    data-driven storytelling.
+    """)
+
+    st.header("Meet the Founder")
+
+    st.subheader("Bryce DiGiovanna")
+
+    st.write("""
+    I am an Analytics and Information Management student
+    at the University of Connecticut with a passion for
+    sports and data analytics.
+
+    I created Analytics by Bryce to combine these interests,
+    develop original statistical metrics, and provide
+    new perspectives on athletic performance.
+    """)
+
+# FOOTER
 st.divider()
-st.caption("Analytics by Bryce | Original Sports Analytics")
+
+st.caption(
+    "© 2026 Analytics by Bryce | Beyond the Box Score"
+)
+
