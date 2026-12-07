@@ -10,7 +10,7 @@ wr = df[(df['position'] == 'WR') & (df['season_type'] == 'REG')].copy()
 week = int(wr['week'].max())
 cols = ['targets', 'receptions', 'receiving_yards', 'receiving_yards_after_catch', 'receiving_first_downs', 'receiving_tds']
 s = wr.groupby('player_name')[cols].sum().reset_index()
-min_targets = max(15, week * 6)
+min_targets = max(15, week * 4)
 s = s[(s.targets >= min_targets) & (s.receptions > 0)].copy()
 if s.empty:
     raise ValueError('No qualifying receivers found')
