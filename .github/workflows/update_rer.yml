@@ -1,5 +1,4 @@
-
-name: Update RER Rankings
+name: Update NFL Rankings
 
 on:
   schedule:
@@ -28,10 +27,13 @@ jobs:
       - name: Update RER rankings
         run: python update_rer.py
 
+      - name: Update RBER rankings
+        run: python update_rber.py
+
       - name: Save updated rankings
         run: |
           git config user.name "Analytics by Bryce Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add rer_leaderboard.csv RER_Top15.png
-          git diff --cached --quiet || git commit -m "Update weekly RER rankings"
+          git add rer_leaderboard.csv RER_Top15.png rber_leaderboard.csv RBER_Top15.png
+          git diff --cached --quiet || git commit -m "Update weekly NFL rankings"
           git push
