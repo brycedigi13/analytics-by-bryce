@@ -195,8 +195,6 @@ if st.session_state.page == "Home":
          "Evaluating wide receiver efficiency."),
         ("RBER", "Running Back Efficiency Rating",
          "Evaluating running back efficiency."),
-        ("CQI", "Clutch Quarterback Index",
-         "Evaluating quarterback performance in clutch situations."),
         ("QOD", "Quarterback Offensive Dependence",
          "Measuring quarterback contribution to team offense.")
     ]
@@ -228,9 +226,9 @@ elif st.session_state.page == "NFL":
     st.header("NFL Analytics")
     st.caption("2026 NFL Season | Rankings scheduled to update every Wednesday")
 
-    metric_columns = st.columns(4)
+    metric_columns = st.columns(3)
 
-    for col, metric in zip(metric_columns, ["RER", "RBER", "CQI", "QOD"]):
+    for col, metric in zip(metric_columns, ["RER", "RBER", "QOD"]):
         with col:
             st.button(
                 metric,
@@ -295,13 +293,6 @@ elif st.session_state.page == "NFL":
 
             **Data source:** NFLverse.
             """)
-
-    # CQI
-    elif st.session_state.metric == "CQI":
-
-        st.header("Clutch Quarterback Index (CQI)")
-        st.write("Evaluating quarterback performance in high-pressure situations.")
-        st.info("Coming Soon")
 
     # QOD
     elif st.session_state.metric == "QOD":
