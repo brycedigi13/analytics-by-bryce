@@ -54,7 +54,7 @@ with st.expander("RER Methodology"):
     - First downs per target: 10%
     - Touchdowns per reception: 10%
 
-    Minimum qualification: 6 targets per NFL week, with a minimum of 15 total targets.    Data source: NFLverse.
+    Minimum qualification: 4 targets per NFL week, with a minimum of 15 total targets.    Data source: NFLverse.
     """)
 
 st.divider()
