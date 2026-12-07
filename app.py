@@ -297,7 +297,8 @@ elif st.session_state.page == "NCAAB":
 elif st.session_state.page == "About":
 
     st.header("About Analytics by Bryce")
-
+    st.image(str(BASE / "whitebackgroundlogoABB.jpg"), width=350)
+    
     st.write("""
     Analytics by Bryce was created to explore sports
     beyond traditional box score statistics through
