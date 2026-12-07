@@ -79,6 +79,9 @@ def navigate(page, metric=None):
 st.markdown("""
 <style>
 .st-key-main_navigation {
+    position: sticky;
+    top: 3.75rem;
+    z-index: 999;
     background-color: #060F1D;
     padding: 8px 20px;
     border-bottom: 1px solid #334155;
