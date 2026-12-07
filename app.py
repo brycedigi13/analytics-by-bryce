@@ -79,12 +79,24 @@ def navigate(page, metric=None):
 st.markdown("""
 <style>
 .st-key-main_navigation {
-    position: sticky;
-    top: 3.75rem;
-    z-index: 999;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 999999;
     background-color: #060F1D;
-    padding: 8px 20px;
-    border-bottom: 1px solid #334155;
+    padding: 12px 30px;
+    border-bottom: 2px solid #39FF14;
+    box-sizing: border-box;
+}
+
+[data-testid="stHeader"] {
+    display: none;
+}
+
+[data-testid="stMainBlockContainer"] {
+    padding-top: 100px !important;
 }
 
 .st-key-main_navigation button {
