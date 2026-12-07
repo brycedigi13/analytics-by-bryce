@@ -26,7 +26,7 @@ st.write("Original metrics. Advanced analytics. A deeper look at the game.")
 
 st.divider()
 
-st.header("NFL | Receiver Efficiency Rating")
+st.header("NFL | Receiver Efficiency Rating (RER)")
 
 st.write("""
 Receiver Efficiency Rating (RER) evaluates wide receiver
