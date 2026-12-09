@@ -326,7 +326,7 @@ elif st.session_state.page == "NCAAB":
     and advanced college basketball analysis.
     """)
 
-    st.info("Coming Soon")
+    st.info("APEX: Accomplishment and Perfomance Evaluation Index COMING SOON")
 
 # MEDIA PAGE
 elif st.session_state.page == "Media":
