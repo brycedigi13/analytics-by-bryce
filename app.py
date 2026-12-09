@@ -1,5 +1,6 @@
 
 import streamlit as st
+import pandas as pd
 from pathlib import Path
 from PIL import Image
 
@@ -224,7 +225,7 @@ if st.session_state.page == "Home":
                     st.subheader(name)
                     st.write(description)
 
-                    if abbr in ["RER", "RBER"]:
+                    if abbr in ["RER", "RBER", "QOD"]:
                         st.button(
                             "View Rankings",
                             key=f"home_{abbr}",
@@ -239,7 +240,7 @@ if st.session_state.page == "Home":
 elif st.session_state.page == "NFL":
 
     st.header("NFL Analytics")
-    st.caption("2026 NFL Season | Rankings scheduled to update every Wednesday")
+    st.caption("2026 NFL Season | RER and RBER scheduled to update every Wednesday")
 
     metric_columns = st.columns(3)
 
@@ -314,7 +315,59 @@ elif st.session_state.page == "NFL":
 
         st.header("Quarterback Offensive Dependence (QOD)")
         st.write("Measuring how heavily an offense relies on its quarterback.")
-        st.info("Coming Soon")
+        qod_csv = BASE / "qod.csv"
+        qod_image = BASE / "qod.png"
+
+        if qod_csv.exists() and qod_image.exists():
+            try:
+                rankings = pd.read_csv(qod_csv)
+                required = {"Rank", "Player", "Team", "QOD", "Yard Share",
+                            "TD Share", "Pass Attempts", "QB Yards", "QB TDs",
+                            "Team Yards", "Team TDs", "Season", "Through Week", "Status"}
+                if not required.issubset(rankings.columns) or rankings.empty:
+                    raise ValueError("Incomplete QOD file")
+                if (rankings[list(required)].isna().any().any()
+                        or not rankings["Status"].eq("Verified").all()
+                        or rankings["Season"].nunique() != 1
+                        or rankings["Through Week"].nunique() != 1):
+                    raise ValueError("QOD publication requirements not met")
+                season = int(rankings["Season"].iloc[0])
+                week = int(rankings["Through Week"].iloc[0])
+                st.caption(f"{season} NFL Season | Through Week {week}")
+                st.image(str(qod_image), width=800)
+                st.download_button("Download Graphic", qod_image.read_bytes(),
+                                   file_name="qod.png", mime="image/png", key="qod_png")
+                st.subheader("Full QOD Rankings")
+                search = st.text_input("Search by player or team", key="qod_search")
+                shown = rankings.copy()
+                if search.strip():
+                    shown = shown[shown["Player"].str.contains(search.strip(), case=False, regex=False)
+                                  | shown["Team"].str.contains(search.strip(), case=False, regex=False)]
+                columns = ["Rank", "Player", "Team", "QOD", "Yard Share", "TD Share",
+                           "Pass Attempts", "QB Yards", "QB TDs", "Team Yards", "Team TDs"]
+                st.dataframe(shown[columns], hide_index=True, use_container_width=True,
+                             column_config={c: st.column_config.NumberColumn(format="%.2f")
+                                            for c in ["QOD", "Yard Share", "TD Share"]})
+                st.download_button("Download Full Rankings (CSV)", qod_csv.read_bytes(),
+                                   file_name="qod.csv", mime="text/csv", key="qod_csv")
+            except (ValueError, OSError, KeyError, TypeError):
+                st.info("QOD rankings are awaiting data verification.")
+        else:
+            st.info("QOD rankings will appear after data verification is complete.")
+
+        with st.expander("QOD Methodology"):
+            st.markdown("""
+            QOD measures the share of team offensive production attributable to its leading passer.
+
+            - **Yard share: 67%** — QB passing and rushing yards divided by team passing and rushing yards.
+            - **Touchdown share: 33%** — QB passing and rushing touchdowns divided by team passing and rushing touchdowns.
+
+            **Minimum qualification:** 100 regular-season pass attempts and the most pass attempts on the team. Maximum one qualifying passer per team. A player may qualify for multiple teams separately.
+
+            **Note:** Yardage uses passing plus rushing yards, not net team offensive yards after sacks. QOD measures offensive dependence, not quarterback quality.
+
+            **Data source:** NFLverse.
+            """)
 
 # COLLEGE BASKETBALL PAGE
 elif st.session_state.page == "NCAAB":
@@ -411,4 +464,3 @@ st.divider()
 st.caption(
     "© 2026 Analytics by Bryce | Beyond the Box Score"
 )
-
